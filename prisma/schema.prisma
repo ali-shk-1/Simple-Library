@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  title     String
+  author    String
+  isbn      String   @unique
+  status    Status   @default(AVAILABLE)
+  createdAt DateTime @default(now())
+}
+
+enum Status {
+  AVAILABLE
+  BORROWED
+}
