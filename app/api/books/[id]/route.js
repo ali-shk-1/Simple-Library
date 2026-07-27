@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 export async function GET(request, { params }) {
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
   const book = await prisma.book.findUnique({ where: { id } });
 
   if (!book) {
@@ -12,7 +13,8 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
   const body = await request.json();
 
   try {
@@ -36,7 +38,8 @@ export async function PUT(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
 
   try {
     await prisma.book.delete({ where: { id } });
