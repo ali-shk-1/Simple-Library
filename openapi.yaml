@@ -1,0 +1,136 @@
+openapi: 3.0.0
+info:
+  title: Library Book Tracker API
+  version: 1.0.0
+  description: Simple API to manage library books
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /books:
+    get:
+      summary: List all books
+      responses:
+        '200':
+          description: Array of books
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+    post:
+      summary: Create a new book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+      responses:
+        '201':
+          description: Book created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '400':
+          description: Missing required fields
+        '409':
+          description: ISBN already exists
+  /books/{id}:
+    get:
+      summary: Get a single book
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A book
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: Book not found
+    put:
+      summary: Update a book
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookUpdate'
+      responses:
+        '200':
+          description: Updated book
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: Book not found
+        '409':
+          description: ISBN already exists
+    delete:
+      summary: Delete a book
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted successfully
+        '404':
+          description: Book not found
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        author:
+          type: string
+        isbn:
+          type: string
+        status:
+          type: string
+          enum: [AVAILABLE, BORROWED]
+        createdAt:
+          type: string
+          format: date-time
+    BookInput:
+      type: object
+      required: [title, author, isbn]
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        isbn:
+          type: string
+    BookUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        isbn:
+          type: string
+        status:
+          type: string
+          enum: [AVAILABLE, BORROWED]
